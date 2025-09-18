@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>臺北市「鮮奶週報」活動網頁</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Creamy Peach -->
+    <!-- Application Structure Plan: The application starts with a welcoming header and a hero section detailing the main event. The core of the page is a highly detailed, tabbed section for the "Prize Draw Trio," which allows users to explore the different prize tiers without being overwhelmed by a long list. This is the main part of the web page. The content within each tab is now expanded to include specific dates and details from the provided PDF, making the information more accurate and helpful. This new structure focuses on providing clear, detailed, and organized information based on the source document. -->
+    <!-- Visualization & Content Choices:
+        - Header & Intro Section: Goal: Provide a clear and inviting entry point. Method: Large, bold text and a simple, compelling subtitle.
+        - Tabbed Interface (Prize Draw): Goal: Organize complex information from the PDF. Method: HTML/CSS/JS tabs. Interaction: User clicks to reveal content for each prize tier. Justification: Prevents information overload and improves navigation.
+        - Detailed Tables & Lists: Goal: Present specific dates and prizes clearly. Method: Simple HTML tables and lists within the tabs. Justification: This format directly translates the structured data from the PDF into a readable web format.
+        - Final Disclaimer Section: Goal: Provide essential contact and legal information. Method: Simple footer text.
+    -->
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+        }
+        .tab-active {
+            background-color: #f97316;
+            color: #ffffff;
+            border-color: #f97316;
+        }
+        .tab-inactive {
+            background-color: #fed7aa;
+            color: #c2410c;
+        }
+    </style>
+</head>
+<body class="bg-orange-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-orange-600 mb-2">食在營養～抽獎三重奏</h1>
+            <p class="text-xl md:text-2xl text-orange-800">推動鮮奶週報計畫，提升學童營養與健康</p>
+        </header>
+
+        <main>
+            <section id="announcement-section" class="bg-red-50 rounded-2xl shadow-lg p-6 md:p-8 mb-8 md:mb-12 text-center border-2 border-red-300">
+                <a href="https://www.doe.gov.taipei/News_Content.aspx?n=B3DDF0458F0FFC11&sms=72544237BBE4C5F6&s=28324E64E6F1DE30" target="_blank" class="block">
+                    <h2 class="text-2xl font-bold text-red-700 mb-4 hover:underline">響應「世界學校乳品日」，營養補給翻倍！</h2>
+                    <p class="text-red-600 text-lg md:text-xl font-semibold">9月24日是世界學校乳品日。臺北市政府教育局為響應此日，宣布「鮮奶週報—生生喝鮮奶」將於乳品日當週**（9月22日至9月28日）**推出加碼活動，符合資格的學童當週可兌換**2瓶鮮奶或豆漿**，讓營養補給翻倍！</p>
+                </a>
+            </section>
+            
+            <section id="introduction-section" class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8 md:mb-12 text-center border-2 border-orange-200">
+                <h2 class="text-2xl font-semibold text-orange-700 mb-2">活動資訊</h2>
+                <p class="text-gray-600 mb-4">本活動旨在鼓勵臺北市2至12歲學齡兒童持續且積極的兌換鮮奶。活動期間為**114年9月1日起至115年1月25日**止。</p>
+                <div class="bg-orange-100 p-4 rounded-lg">
+                    <p class="font-bold text-lg text-orange-700 mb-1">活動對象：</p>
+                    <ul class="list-disc list-inside text-gray-700 text-left mx-auto max-w-sm">
+                        <li>就讀臺北市公私立國小及幼兒園學童</li>
+                        <li>設籍臺北市但未在臺北市國小/幼兒園就讀之2-12歲學齡兒童</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="prize-draw" class="bg-white rounded-2xl shadow-lg p-6 md:p-8 mb-8 md:mb-12 border-2 border-orange-200">
+                <h2 class="text-3xl font-bold text-center text-orange-700 mb-6">抽獎三重奏內容</h2>
+                <div class="mb-6">
+                    <nav class="flex justify-center rounded-lg overflow-hidden border-2 border-orange-200">
+                        <button class="tab-button flex-1 py-3 px-4 font-semibold transition-colors duration-300 tab-active" data-tab="tab1">第一重：月月抽</button>
+                        <button class="tab-button flex-1 py-3 px-4 font-semibold transition-colors duration-300 tab-inactive" data-tab="tab2">第二重：百萬幸運兒</button>
+                        <button class="tab-button flex-1 py-3 px-4 font-semibold transition-colors duration-300 tab-inactive" data-tab="tab3">第三重：全勤獎</button>
+                    </nav>
+                </div>
+
+                <div id="tab-content">
+                    <div id="tab1" class="tab-panel">
+                        <div class="bg-orange-100 p-6 rounded-lg text-center">
+                            <h3 class="text-2xl font-bold text-orange-800 mb-2">🎁 食在營養月月抽</h3>
+                            <p class="text-gray-700 mb-4">活動期間每兌換一次鮮奶或豆漿，就能獲得一次抽獎機會。兌換越多次，中獎機會越高！</p>
+                            <div class="bg-white p-4 rounded-lg shadow-inner mb-4">
+                                <p class="text-lg font-semibold text-orange-600">每月抽出100名幸運兒，贈送「兒童新樂園一日樂FUN券」！</p>
+                            </div>
+                            <div class="bg-gray-100 p-4 rounded-lg shadow-inner">
+                                <h4 class="text-lg font-bold text-gray-700 mb-2">抽獎週期與日期</h4>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-sm text-gray-600 text-left">
+                                        <thead class="text-xs text-gray-700 uppercase bg-gray-200">
+                                            <tr>
+                                                <th scope="col" class="px-2 py-2 md:px-4 md:py-2 rounded-tl-lg">週期</th>
+                                                <th scope="col" class="px-2 py-2 md:px-4 md:py-2">計算時間</th>
+                                                <th scope="col" class="px-2 py-2 md:px-4 md:py-2 rounded-tr-lg">抽獎日</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="bg-white border-b">
+                                                <td class="px-2 py-2 md:px-4 md:py-2 font-medium text-gray-900">第一期</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/9/1~9/28</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/10/3</td>
+                                            </tr>
+                                            <tr class="bg-white border-b">
+                                                <td class="px-2 py-2 md:px-4 md:py-2 font-medium text-gray-900">第二期</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/9/29~10/26</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/10/31</td>
+                                            </tr>
+                                            <tr class="bg-white border-b">
+                                                <td class="px-2 py-2 md:px-4 md:py-2 font-medium text-gray-900">第三期</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/10/27~11/23</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/11/28</td>
+                                            </tr>
+                                            <tr class="bg-white border-b">
+                                                <td class="px-2 py-2 md:px-4 md:py-2 font-medium text-gray-900">第四期</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/11/24~12/21</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/12/26</td>
+                                            </tr>
+                                            <tr class="bg-white">
+                                                <td class="px-2 py-2 md:px-4 md:py-2 font-medium text-gray-900 rounded-bl-lg">第五期</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/12/22~115/1/25</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2 rounded-br-lg">115/1/30</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tab2" class="tab-panel hidden">
+                        <div class="bg-orange-100 p-6 rounded-lg text-center">
+                            <h3 class="text-2xl font-bold text-orange-800 mb-2">🌟 百萬幸運兒</h3>
+                            <p class="text-gray-700 mb-4">當兌換鮮奶的人次累計達到百萬、兩百萬等里程碑時，將抽出幸運得主！</p>
+                            <div class="bg-white p-4 rounded-lg shadow-inner">
+                                <p class="text-lg font-semibold text-orange-600">獨得大獎：Switch遊戲機 (含健身環及手把)！</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tab3" class="tab-panel hidden">
+                        <div class="bg-orange-100 p-6 rounded-lg text-center">
+                            <h3 class="text-2xl font-bold text-orange-800 mb-2">🏃 全勤獎</h3>
+                            <p class="text-gray-700 mb-4">只要在活動期間**（114/9/1至115/1/25）**，每週皆兌換鮮奶的學童，即可獲得獎勵。</p>
+                            <div class="bg-white p-4 rounded-lg shadow-inner space-y-2 mb-4">
+                                <p class="text-lg font-semibold text-orange-600">獎項：**跳繩一條**</p>
+                            </div>
+                             <div class="bg-white p-4 rounded-lg shadow-inner space-y-2">
+                                <h4 class="text-lg font-bold text-orange-700 mb-2">加碼抽：休閒農場套票</h4>
+                                <p class="text-gray-700 mb-2">符合全勤資格的學童，將自動納入加碼抽獎資格，有機會獲得**「休閒農場套票」**！</p>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-sm text-gray-600 text-left">
+                                        <thead class="text-xs text-gray-700 uppercase bg-gray-200">
+                                            <tr>
+                                                <th scope="col" class="px-2 py-2 md:px-4 md:py-2 rounded-tl-lg">週期</th>
+                                                <th scope="col" class="px-2 py-2 md:px-4 md:py-2">時間</th>
+                                                <th scope="col" class="px-2 py-2 md:px-4 md:py-2 rounded-tr-lg">抽獎日</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="bg-white border-b">
+                                                <td class="px-2 py-2 md:px-4 md:py-2 font-medium text-gray-900">第一期</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/9/1-10/26</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/10/31</td>
+                                            </tr>
+                                            <tr class="bg-white">
+                                                <td class="px-2 py-2 md:px-4 md:py-2 font-medium text-gray-900 rounded-bl-lg">第二期</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2">114/10/27~115/1/25</td>
+                                                <td class="px-2 py-2 md:px-4 md:py-2 rounded-br-lg">115/1/30</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-8 md:mt-12 pt-6 border-t border-orange-200">
+            <p class="text-gray-600">主辦單位：臺北市政府教育局</p>
+            <p class="text-sm text-gray-500 mt-2">協辦單位：悠遊卡股份有限公司 | 承辦單位：臺北市文山區興隆國民小學</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab-button');
+            const panels = document.querySelectorAll('.tab-panel');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(item => {
+                        item.classList.remove('tab-active');
+                        item.classList.add('tab-inactive');
+                    });
+                    tab.classList.remove('tab-inactive');
+                    tab.classList.add('tab-active');
+
+                    panels.forEach(panel => {
+                        panel.classList.add('hidden');
+                    });
+                    document.getElementById(tab.dataset.tab).classList.remove('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
